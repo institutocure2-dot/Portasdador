@@ -2,8 +2,8 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const [,, f1, f2, out = 'post-metodo-cure.png'] = process.argv;
-const TOP = 'Tirar a dor é fácil...';
-const BOTTOM = '...o desafio é fazer com que ela não volte.';
+const TOP = process.env.TOP || 'Trate a lesão, recupere a função...';
+const BOTTOM = process.env.BOTTOM || '...mas cuide da pessoa como um todo.';
 const src = f => f && fs.existsSync(f) ? 'data:image/' + path.extname(f).slice(1).replace('jpg','jpeg') + ';base64,' + fs.readFileSync(f).toString('base64') : null;
 const a = src(f1), b = src(f2 || f1);
 const frame = (img, txt) => `
