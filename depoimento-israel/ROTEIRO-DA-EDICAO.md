@@ -1,6 +1,7 @@
 # Depoimento Israel: roteiro da edição
 
-**Arquivo final:** `depoimento-israel-reels.mp4`, 1080×1920 (9:16), 86 s, áudio em −14 LUFS (o padrão do Instagram).
+**Arquivo final:** `depoimento-israel-reels.mp4`, 1080×1920 (9:16), 93 s, áudio em −14 LUFS (o padrão do Instagram).
+**Versão 2:** com trilha original e 3 momentos em câmera lenta.
 **Material bruto:** 2 vídeos IMG_2808.mov, com 7min42s somados. Ficaram **81 s de fala**, mais 5 s de cartão final.
 
 ## Estrutura narrativa
@@ -31,5 +32,22 @@
 - Cores da marca (vermelho #b3262e, off-white #f3f2ef), cartões de pergunta e rótulos de nome e diagnóstico.
 - Correção de cor leve (contraste e saturação), nitidez, redução de ruído no áudio e normalização de volume.
 
-## Não incluído
-- **Trilha sonora:** não tenho um banco de músicas aqui. Recomendo pôr uma trilha suave do próprio Instagram, com volume baixo (10–15%).
+## Câmera lenta (versão 2)
+Três momentos em velocidade de 50%, com interpolação de quadros para ficar suave, um zoom lento de aproximação e uma cor um pouco mais quente. Nesses trechos só se ouve a música.
+1. **Logo após "Zero."** (7–9 s): o sorriso dele junto com o medidor DOR 0/10.
+2. **Logo após "hoje a dor já está zero"** (57–60 s): o primeiro ápice da música.
+3. **Depois de "vai agradecer"** (86–89 s): o sorriso aberto, que leva ao cartão final.
+
+## Trilha sonora original (`trilha-original.mp3`)
+Composta para este vídeo (piano, cordas, violoncelo, coro e tímpano), sincronizada com a história. É uma composição própria, então não tem problema de direitos autorais.
+
+| Tempo | Momento da história | Música |
+|-------|---------------------|--------|
+| 0–7 s | Gancho, "7 a 8… zero" | Piano suave em lá menor. No "Zero", um acorde de dó maior se abre (esperança). |
+| 9–41 s | A dor, os 4 anos, o que já tinha tentado | Piano melancólico (Am–F–Dm–E) com violoncelo. Para em suspense no "Temporariamente". |
+| 41–57 s | A virada: "o resultado foi rápido" | As cordas entram e crescem, com rufar de tímpano e prato reverso. |
+| 57–60 s | Câmera lenta 2 | Primeiro ápice: dó maior com cordas, coro e tímpano. |
+| 60–86 s | A prova (mudança), preço, recomendação | Progressão de conquista (C–G–Am–F) com piano pulsante e melodia. |
+| 86–93 s | Câmera lenta 3 e cartão final | Clímax, resolução F–G–C e a música vai sumindo. |
+
+**Mixagem:** a música abaixa sozinha quando o Israel fala (fica uns 10 dB abaixo da voz) e sobe nos momentos sem fala.
