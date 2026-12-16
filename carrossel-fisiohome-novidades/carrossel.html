@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1724; --navy:#0D2238; --card:#12263B; --card2:#16304A;
+    --blue:#5B93F2; --teal:#3CC7B5; --text:#FFFFFF; --muted:#9FB3C6;
+    --line:rgba(159,179,198,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Figtree',sans-serif;color:var(--text);display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);padding:84px 84px 96px;display:flex;flex-direction:column}
+  .slide::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(60,199,181,.22),transparent 65%);top:-380px;right:-340px;pointer-events:none}
+  .slide::after{content:"";position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(91,147,242,.16),transparent 65%);bottom:-420px;left:-320px;pointer-events:none}
+  .slide > *{position:relative;z-index:1}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:64px}
+  .brand{display:flex;align-items:center;gap:16px;font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;letter-spacing:-.5px}
+  .brand img{width:56px;height:56px;border-radius:14px}
+  .brand .h{color:var(--teal)}
+  .count{font-weight:700;font-size:24px;color:var(--muted);letter-spacing:2px}
+  .count b{color:var(--teal)}
+  .tag{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:rgba(60,199,181,.14);border:2px solid rgba(60,199,181,.45);color:var(--teal);font-weight:700;font-size:24px;letter-spacing:3px;text-transform:uppercase;padding:12px 24px;border-radius:999px;margin-bottom:36px}
+  .tag .dot{width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 16px var(--teal)}
+  h1,h2{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-2.5px;line-height:1.0}
+  h1{font-size:112px}
+  h2{font-size:88px;margin-bottom:28px}
+  .hl{color:var(--teal)}
+  .bl{color:var(--blue)}
+  .lead{font-size:36px;line-height:1.38;color:var(--muted);font-weight:500;max-width:860px}
+  .lead strong{color:#fff;font-weight:700}
+  .bullets{display:flex;flex-direction:column;gap:18px;margin-top:auto}
+  .b{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:26px 30px;font-size:31px;line-height:1.32;font-weight:500}
+  .b .ic{flex:0 0 52px;height:52px;border-radius:14px;background:rgba(60,199,181,.16);display:flex;align-items:center;justify-content:center}
+  .b .ic svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .b strong{font-weight:700;color:#fff}
+  .b span.m{color:var(--muted)}
+  .swipe{position:absolute;bottom:48px;right:84px;font-weight:700;font-size:26px;color:var(--teal);display:flex;align-items:center;gap:12px;z-index:2}
+  .swipe svg{width:40px;height:40px;stroke:var(--teal);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .pill{display:inline-block;font-size:21px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 16px;border-radius:10px;background:rgba(91,147,242,.18);color:var(--blue);border:2px solid rgba(91,147,242,.4)}
+
+  /* capa */
+  .cover h1{font-size:124px;margin-bottom:36px}
+  .chips{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;margin-bottom:40px}
+  .chip{background:var(--card);border:2px solid var(--line);color:#fff;font-weight:600;font-size:29px;padding:16px 26px;border-radius:999px;display:flex;gap:12px;align-items:center}
+  .chip i{font-style:normal;color:var(--teal);font-weight:800}
+  .big-num{position:absolute;right:40px;top:250px;font-family:'Bricolage Grotesque';font-weight:800;font-size:520px;line-height:1;color:transparent;-webkit-text-stroke:4px rgba(60,199,181,.22);z-index:0;letter-spacing:-20px}
+
+  /* mock cards */
+  .mock{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:36px 40px;margin:16px 0 34px}
+  .wave{display:flex;align-items:center;gap:9px;height:110px}
+  .wave span{width:12px;border-radius:6px;background:linear-gradient(var(--teal),var(--blue))}
+  .mic{width:110px;height:110px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 18px rgba(60,199,181,.15),0 0 0 36px rgba(60,199,181,.07);flex:0 0 110px}
+  .mic svg{width:54px;height:54px;stroke:#0B1724;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .typed{margin-top:26px;font-size:28px;line-height:1.45;color:#DCE6F0;border-left:5px solid var(--teal);padding-left:22px}
+  .typed .cur{display:inline-block;width:4px;height:30px;background:var(--teal);vertical-align:-5px;margin-left:4px}
+  .sign{margin-top:20px;display:flex;gap:12px;align-items:center;font-size:23px;color:var(--muted);font-weight:600}
+  .sign svg{width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:2.6}
+
+  .agenda .row{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:2px solid var(--line);font-size:28px}
+  .agenda .row:last-child{border-bottom:0}
+  .agenda .t{font-weight:700;color:var(--muted);width:92px;font-size:26px}
+  .agenda .n{font-weight:700;flex:1}
+  .flag{font-size:20px;font-weight:700;padding:7px 14px;border-radius:9px;letter-spacing:.5px}
+  .f-red{background:rgba(255,107,107,.16);color:#FF8A8A}
+  .f-yel{background:rgba(255,196,77,.16);color:#FFCD6B}
+  .f-teal{background:rgba(60,199,181,.16);color:var(--teal)}
+  .f-blue{background:rgba(91,147,242,.18);color:#8DB4FF}
+
+  .chat{display:flex;flex-direction:column;gap:16px}
+  .bub{max-width:80%;padding:20px 24px;border-radius:24px;font-size:27px;line-height:1.38}
+  .bub.out{align-self:flex-end;background:#1F6F5C;border-bottom-right-radius:6px}
+  .bub.in{align-self:flex-start;background:var(--card2);border-bottom-left-radius:6px}
+  .bub small{display:block;text-align:right;font-size:19px;color:rgba(255,255,255,.6);margin-top:6px}
+
+  .fin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .kpi{background:var(--card2);border-radius:22px;padding:24px}
+  .kpi .l{font-size:21px;color:var(--muted);font-weight:600;margin-bottom:8px}
+  .kpi .v{font-family:'Bricolage Grotesque';font-size:46px;font-weight:800}
+  .bar{height:16px;background:rgba(159,179,198,.18);border-radius:8px;margin-top:22px;overflow:hidden}
+  .bar i{display:block;height:100%;width:75%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:8px}
+  .barl{display:flex;justify-content:space-between;font-size:22px;color:var(--muted);margin-top:10px;font-weight:600}
+
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;margin-bottom:24px}
+  .scale div{height:84px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;color:#0B1724}
+  .lights{display:flex;flex-direction:column;gap:14px}
+  .light{display:flex;gap:18px;align-items:center;font-size:27px;line-height:1.3}
+  .light b{flex:0 0 34px;height:34px;border-radius:50%}
+
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .person{background:var(--card2);border-radius:22px;padding:22px 24px;display:flex;gap:18px;align-items:center}
+  .av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:28px;color:#0B1724;flex:0 0 64px}
+  .person .nm{font-weight:700;font-size:26px}
+  .person .rl{font-size:21px;color:var(--muted);font-weight:500;margin-top:2px}
+
+  .eval .cmp{display:flex;gap:18px;align-items:flex-end;height:220px;margin-top:10px}
+  .eval .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .eval .col i{width:100%;border-radius:14px 14px 6px 6px;display:block}
+  .eval .col span{font-size:21px;color:var(--muted);font-weight:600}
+  .eval .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .eval .hd b{font-size:28px}
+
+  /* CTA */
+  .cta h1{font-size:104px;margin-bottom:28px}
+  .btn{display:inline-flex;align-items:center;gap:18px;background:var(--teal);color:#0B1724;font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;padding:30px 48px;border-radius:999px;align-self:flex-start;box-shadow:0 20px 60px rgba(60,199,181,.35);letter-spacing:-.5px}
+  .btn svg{width:44px;height:44px;stroke:#0B1724;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .url{font-family:'Bricolage Grotesque';font-weight:700;font-size:54px;margin-top:28px;letter-spacing:-1px}
+  .recap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;margin-bottom:26px}
+  .recap div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 22px;font-size:26px;font-weight:600;display:flex;gap:12px;align-items:center}
+  .recap div:before{content:"✓";color:var(--teal);font-weight:800}
+  .bigicon{position:absolute;right:-60px;top:330px;width:560px;height:560px;opacity:.07;z-index:0}
+</style>
+</head>
+<body>
+
+<!-- 1 CAPA -->
+<section class="slide cover" id="s1">
+  <div class="big-num">7</div>
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>01</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidades</div>
+  <h1>O FisioHome agora organiza a <span class="hl">clínica inteira.</span></h1>
+  <p class="lead">Não é mais só exercício em casa. São <strong>7 novidades</strong> para você atender, registrar e receber num lugar só.</p>
+  <div class="chips">
+    <div class="chip"><i>1</i>Evolução por voz</div>
+    <div class="chip"><i>2</i>Agenda inteligente</div>
+    <div class="chip"><i>3</i>WhatsApp automático</div>
+    <div class="chip"><i>4</i>Financeiro e recibo</div>
+    <div class="chip"><i>5</i>Avaliação e prontuário</div>
+    <div class="chip"><i>6</i>Semáforo da dor</div>
+    <div class="chip"><i>7</i>Equipe da clínica</div>
+  </div>
+  <div class="swipe">Arrasta pro lado <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 2 VOZ -->
+<section class="slide" id="s2">
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>02</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidade 1</div>
+  <h2>Você fala.<br><span class="hl">A evolução se escreve.</span></h2>
+  <div class="mock">
+    <div style="display:flex;align-items:center;gap:40px">
+      <div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div>
+      <div class="wave" id="wave"></div>
+    </div>
+    <div class="typed">“Paciente relata melhora da dor no ombro, EVA 3. Progredido o fortalecimento de manguito com faixa vermelha...<span class="cur"></span>”</div>
+    <div class="sign"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Assinada com seu CREFITO</div>
+  </div>
+  <div class="bullets">
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><div><strong>Acabou a evolução no fim do dia.</strong> <span class="m">Grave por voz e o texto aparece pronto.</span></div></div>
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><div><strong>Corrigiu? Nada se perde.</strong> <span class="m">A versão anterior fica guardada no prontuário.</span></div></div>
+  </div>
+  <div class="swipe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 3 AGENDA -->
+<section class="slide" id="s3">
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>03</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidade 2</div>
+  <h2>Uma agenda que <span class="hl">avisa antes</span> do problema.</h2>
+  <div class="mock agenda">
+    <div class="row"><div class="t">08:00</div><div class="n">Mariana S.</div><span class="flag f-teal">🎂 Aniversário hoje</span></div>
+    <div class="row"><div class="t">09:00</div><div class="n">Carlos R.</div><span class="flag f-red">Risco de abandono</span></div>
+    <div class="row"><div class="t">10:00</div><div class="n">Ana P.</div><span class="flag f-yel">Pacote acabando</span></div>
+    <div class="row"><div class="t">11:00</div><div class="n">João M.</div><span class="flag f-blue">Reposição</span></div>
+  </div>
+  <div class="bullets">
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><div><strong>Sessões recorrentes</strong> <span class="m">que já pulam os feriados.</span></div></div>
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div><strong>Alerta de faltas seguidas</strong> <span class="m">para você chamar o paciente antes que ele abandone.</span></div></div>
+  </div>
+  <div class="swipe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 4 WHATSAPP -->
+<section class="slide" id="s4">
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>04</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidade 3</div>
+  <h2>Pare de mandar lembrete <span class="hl">um por um.</span></h2>
+  <div class="mock chat">
+    <div class="bub out">Oi, Carlos! Lembrete da sua sessão de fisioterapia amanhã às 09:00. Te espero! 💪<small>enviado automaticamente ✓✓</small></div>
+    <div class="bub in">Confirmado, estarei lá!</div>
+  </div>
+  <div class="bullets">
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><strong>WhatsApp automático:</strong> <span class="m">os lembretes saem sozinhos, sem você parar o atendimento.</span></div></div>
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><strong>Lembrete com um toque</strong> <span class="m">direto da agenda, sem custo extra.</span></div></div>
+  </div>
+  <div class="swipe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 5 FINANCEIRO -->
+<section class="slide" id="s5">
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>05</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidade 4</div>
+  <h2>Quem pagou, quem deve <span class="hl">e o recibo pronto.</span></h2>
+  <div class="mock">
+    <div class="fin">
+      <div class="kpi"><div class="l">Recebido</div><div class="v hl">R$&nbsp;4.280</div></div>
+      <div class="kpi"><div class="l">A receber</div><div class="v bl">R$&nbsp;960</div></div>
+      <div class="kpi"><div class="l">Pacotes ativos</div><div class="v">12</div></div>
+    </div>
+    <div class="bar"><i></i></div>
+    <div class="barl"><span>Pacote Ana P. — 6 de 8 sessões</span><span>2 restantes</span></div>
+  </div>
+  <div class="bullets">
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div><strong>Pacotes de sessões e pagamentos</strong> <span class="m">ligados direto à agenda.</span></div></div>
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><strong>Registrou o pagamento, gerou o recibo.</strong> <span class="m">Com nome da clínica e seu registro profissional.</span></div></div>
+  </div>
+  <div class="swipe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 6 AVALIACAO -->
+<section class="slide" id="s6">
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>06</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidade 5</div>
+  <h2>Avaliação e prontuário <span class="hl">no mesmo lugar.</span></h2>
+  <div class="mock eval">
+    <div class="hd"><b>Comparar avaliações</b><span class="pill">Dor (EVA)</span></div>
+    <div class="cmp">
+      <div class="col"><i style="height:190px;background:linear-gradient(#FF8A8A,#c95b5b)"></i><span>Inicial · 8</span></div>
+      <div class="col"><i style="height:120px;background:linear-gradient(#FFCD6B,#d39c34)"></i><span>Reav. 1 · 5</span></div>
+      <div class="col"><i style="height:60px;background:linear-gradient(var(--teal),#24917f)"></i><span>Reav. 2 · 2</span></div>
+    </div>
+  </div>
+  <div class="bullets">
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></div><div><strong>Avaliação inicial e reavaliações</strong> <span class="m">lado a lado: você e o paciente veem o quanto ele melhorou.</span></div></div>
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><strong>Tudo cai no prontuário</strong> <span class="m">e toda correção fica registrada.</span></div></div>
+  </div>
+  <div class="swipe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 7 SEMAFORO -->
+<section class="slide" id="s7">
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>07</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidade 6</div>
+  <h2>O paciente em casa <span class="hl">sabe até onde ir.</span></h2>
+  <p class="lead" style="margin-bottom:30px">Antes do exercício, o app pergunta: <strong>“Qual sua dor hoje, de 0 a 10?”</strong></p>
+  <div class="scale" id="scale"></div>
+  <div class="mock lights" style="margin-top:0">
+    <div class="light"><b style="background:#3CC7B5"></b><span><strong>Leve:</strong> pode continuar. Se estiver fácil, avise o fisio para progredir.</span></div>
+    <div class="light"><b style="background:#FFCD6B"></b><span><strong>Moderada:</strong> continue sem aumentar a carga.</span></div>
+    <div class="light"><b style="background:#FF8A8A"></b><span><strong>Forte:</strong> diminua e avise seu fisioterapeuta.</span></div>
+  </div>
+  <div class="bullets" style="margin-top:auto">
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><strong>Mais segurança no exercício domiciliar</strong> <span class="m">e menos mensagem de dúvida no seu WhatsApp.</span></div></div>
+  </div>
+  <div class="swipe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 8 EQUIPE -->
+<section class="slide" id="s8">
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>08</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Novidade 7</div>
+  <h2>A clínica toda <span class="hl">no mesmo sistema.</span></h2>
+  <div class="mock team">
+    <div class="person"><div class="av" style="background:var(--teal)">VA</div><div><div class="nm">Você</div><div class="rl">Responsável · vê tudo</div></div></div>
+    <div class="person"><div class="av" style="background:var(--blue)">LC</div><div><div class="nm">Fisioterapeuta</div><div class="rl">Só a própria agenda</div></div></div>
+    <div class="person"><div class="av" style="background:#FFCD6B">MP</div><div><div class="nm">Prof. de pilates</div><div class="rl">Agenda própria</div></div></div>
+    <div class="person"><div class="av" style="background:#C9A8FF">RS</div><div><div class="nm">Secretária</div><div class="rl">Agenda de todos</div></div></div>
+  </div>
+  <div class="bullets">
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><strong>Cada um vê só o que precisa:</strong> <span class="m">o profissional acessa o prontuário de quem ele atende.</span></div></div>
+    <div class="b"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div><div><strong>Recepção cadastra, fisio atende.</strong> <span class="m">A equipe cresce junto com você.</span></div></div>
+  </div>
+  <div class="swipe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 9 CTA -->
+<section class="slide cta" id="s9">
+  <svg class="bigicon" viewBox="0 0 24 24" fill="none" stroke="#3CC7B5" stroke-width="1.2"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>
+  <div class="top"><div class="brand"><img src="logo.png"><span>Fisio<span class="h">Home</span></span></div><div class="count"><b>09</b> / 09</div></div>
+  <div class="tag"><span class="dot"></span>Comece hoje</div>
+  <h1>Menos papel.<br>Mais <span class="hl">paciente evoluindo.</span></h1>
+  <p class="lead" style="margin-bottom:36px">Teste no plano gratuito, sem compromisso. Cancele quando quiser.</p>
+  <div class="btn">Começar grátis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <div class="url">fisiohome.app.br</div>
+  <div class="recap">
+    <div>Evolução por voz</div><div>Agenda inteligente</div>
+    <div>WhatsApp automático</div><div>Financeiro e recibo</div>
+    <div>Avaliação e prontuário</div><div>Semáforo da dor</div>
+  </div>
+  <p class="lead" style="font-size:28px">📌 Salve este post e mande para o colega que ainda faz evolução no papel.</p>
+</section>
+
+<script>
+  const w=document.getElementById('wave');
+  [30,55,80,45,95,60,100,70,40,85,55,90,35,65,50,75,30,60,45,25,50,35,20].forEach(h=>{const s=document.createElement('span');s.style.height=h+'%';w.appendChild(s)});
+  const sc=document.getElementById('scale');
+  const cols=['#3CC7B5','#3CC7B5','#3CC7B5','#3CC7B5','#FFCD6B','#FFCD6B','#FFCD6B','#FF8A8A','#FF8A8A','#FF8A8A','#FF8A8A'];
+  cols.forEach((c,i)=>{const d=document.createElement('div');d.textContent=i;d.style.background=c;if(i===3){d.style.outline='5px solid #fff';d.style.outlineOffset='3px'}sc.appendChild(d)});
+</script>
+</body>
+</html>
